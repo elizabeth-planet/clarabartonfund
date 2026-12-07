@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Tour | Clara Barton Fund</title>
+  <meta name="description" content="A guided 3D virtual tour of the Clara Barton National Historic Site in Glen Echo, Maryland, built with CyArk on its Tapestry platform. Coming soon." />
+  <meta property="og:title" content="Virtual Tour of the Clara Barton National Historic Site | Coming Soon" />
+  <meta property="og:description" content="Walk through the first headquarters of the American Red Cross from anywhere. A guided 3D tour built with CyArk, coming soon from the Clara Barton Fund." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clarabartonfund.org/virtual-tour" />
+  <meta property="og:image" content="https://clarabartonfund.org/photos/cbf-photo-7.jpg" />
+  <link rel="canonical" href="https://clarabartonfund.org/virtual-tour" />
+  <link rel="icon" type="image/png" href="/photos/cbf-logo-cropped.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #7B1A1F;
+      --red-dark: #5C1318;
+      --gold: #C4985A;
+      --ink: #1A1A1A;
+      --body: #34322D;
+      --muted: #858481;
+      --cream: #FDFCFA;
+      --sand: #F8F5F0;
+      --footer: #2D2D2D;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Source Sans 3', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: hidden; }
+    body { background: var(--cream); color: var(--body); font-family: var(--sans); font-size: 1.05rem; line-height: 1.7; }
+    a { color: var(--red); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); margin: 0 0 1rem; }
+    h1, h2, h3 { font-family: var(--serif); color: var(--ink); font-weight: 600; line-height: 1.2; margin: 0; }
+
+    /* Nav */
+    .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; background: rgba(253,252,250,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(123,26,31,0.10); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .nav .logo img { height: 44px; width: auto; }
+    .nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .nav ul a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--body); text-decoration: none; }
+    .nav ul a:hover { color: var(--red); }
+    .btn { display: inline-block; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream); background: var(--red); padding: 0.75rem 1.6rem; border-radius: 2px; border: 0; text-decoration: none; cursor: pointer; transition: background 0.2s; }
+    .btn:hover { background: var(--red-dark); }
+    .nav .btn { padding: 0.6rem 1.25rem; color: var(--cream); }
+    .menu-toggle { display: none; background: none; border: 0; padding: 0.5rem; cursor: pointer; }
+    .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+
+    /* Hero */
+    .hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; color: var(--cream); background: #2a1a14 url('/photos/cbf-photo-7.jpg') center/cover no-repeat; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.78) 100%); }
+    .hero .wrap { position: relative; width: 100%; padding-top: 140px; padding-bottom: 3.5rem; }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 0.35rem 0.8rem; border-radius: 2px; margin-bottom: 1.25rem; }
+    .hero h1 { color: var(--cream); font-size: clamp(2.1rem, 4.6vw, 3.4rem); max-width: 820px; }
+    .hero p { font-size: 1.15rem; max-width: 640px; margin: 1.1rem 0 0; color: rgba(253,252,250,0.88); }
+
+    /* Facts band */
+    .band { background: var(--red); color: var(--cream); }
+    .band ul { list-style: none; margin: 0; padding: 1.4rem 2rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; max-width: 1200px; margin: 0 auto; }
+    .band .k { display: block; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(253,252,250,0.65); }
+    .band .v { display: block; font-weight: 600; font-size: 0.98rem; }
+
+    /* Sections */
+    section.block { padding: 6rem 0; }
+    section.alt { background: var(--sand); }
+    .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4.5rem; align-items: center; }
+    .split h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 1.25rem; }
+    .split p { margin: 0 0 1.1rem; }
+    .photo { border-radius: 3px; box-shadow: 0 18px 40px rgba(0,0,0,0.12); width: 100%; height: auto; }
+    .center { text-align: center; max-width: 720px; margin: 0 auto; }
+    .center h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 1rem; }
+
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 3.5rem; margin-top: 3.5rem; }
+    .feature { border-top: 2px solid var(--red); padding-top: 1.25rem; }
+    .feature h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .feature p { margin: 0; }
+
+    /* Signup */
+    .signup { background: var(--footer); color: var(--cream); padding: 5.5rem 0; }
+    .signup h2 { color: var(--cream); }
+    .signup p { color: rgba(253,252,250,0.75); }
+    .signup .eyebrow { color: var(--gold); }
+    .signup form { display: flex; gap: 0.75rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+    .signup input { flex: 1 1 280px; max-width: 380px; font: inherit; font-size: 1rem; padding: 0.75rem 1rem; border: 1px solid rgba(253,252,250,0.25); background: rgba(253,252,250,0.06); color: var(--cream); border-radius: 2px; }
+    .signup input::placeholder { color: rgba(253,252,250,0.5); }
+    .signup input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .form-msg { min-height: 1.6em; margin-top: 1rem; font-size: 0.95rem; }
+    .form-msg.ok { color: #E7CFA4; }
+    .form-msg.err { color: #F2A7A7; }
+
+    .support .actions { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-ghost { display: inline-block; padding: 0.75rem 1.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); border-radius: 2px; text-decoration: none; }
+    .btn-ghost:hover { background: rgba(123,26,31,0.06); }
+
+    /* Footer */
+    footer { background: var(--footer); color: var(--cream); border-top: 1px solid rgba(253,252,250,0.08); padding: 4rem 0 2rem; }
+    footer .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+    footer h4 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 0 0 1.25rem; }
+    footer p, footer li, footer a { font-size: 0.92rem; color: rgba(253,252,250,0.72); line-height: 1.6; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--cream); }
+    footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    footer .flogo { height: 64px; width: auto; filter: brightness(0) invert(1); margin-bottom: 1.25rem; }
+    footer .nps { display: inline-block; margin-top: 1rem; padding: 0.55rem 1rem; border: 1px solid rgba(253,252,250,0.3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    footer .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(253,252,250,0.12); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.82rem; color: rgba(253,252,250,0.55); }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+      .nav ul { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 1.1rem; padding: 1.5rem 2rem 2rem; background: var(--cream); border-bottom: 1px solid rgba(123,26,31,0.10); align-items: flex-start; }
+      .nav ul.open { display: flex; }
+      .split { grid-template-columns: 1fr; gap: 2.5rem; }
+      .band ul { grid-template-columns: repeat(2, 1fr); row-gap: 1.25rem; }
+      footer .cols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 1rem; }
+      .band ul { padding: 1.25rem 1rem; }
+      .hero { min-height: 480px; }
+      section.block { padding: 4rem 0; }
+      .features { grid-template-columns: 1fr; gap: 2rem; }
+      footer .cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Clara Barton Fund home"><img src="/photos/cbf-logo-cropped.png" alt="Clara Barton Fund" /></a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))"><span></span><span></span><span></span></button>
+      <ul id="menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/clara-barton">Clara Barton</a></li>
+        <li><a href="/historic-site">The Historic Site</a></li>
+        <li><a href="/get-involved">Get Involved</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a class="btn" href="/get-involved">Donate</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">Coming Soon</span>
+      <p class="eyebrow" style="color:rgba(253,252,250,0.75);margin-bottom:0.6rem">Virtual Tour</p>
+      <h1>Explore the Clara Barton National Historic Site from anywhere</h1>
+      <p>A guided 3D tour of the first headquarters of the American Red Cross, built with CyArk on its Tapestry platform.</p>
+    </div>
+  </header>
+
+  <div class="band">
+    <ul>
+      <li><span class="k">Platform</span><span class="v">CyArk Tapestry</span></li>
+      <li><span class="k">Format</span><span class="v">Guided 3D tour</span></li>
+      <li><span class="k">Access</span><span class="v">Free, online</span></li>
+      <li><span class="k">Status</span><span class="v">Launching soon</span></li>
+    </ul>
+  </div>
+
+  <section class="signup">
+    <div class="wrap center">
+      <p class="eyebrow">Be the First</p>
+      <h2>Get notified when the tour opens</h2>
+      <p>Join the Clara Barton Fund mailing list and we'll send you the link on launch day.</p>
+      <form id="notify" novalidate>
+        <label for="email" style="position:absolute;left:-9999px">Email address</label>
+        <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required />
+        <button class="btn" type="submit">Notify Me</button>
+      </form>
+      <div class="form-msg" id="msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block support">
+    <div class="wrap center">
+      <p class="eyebrow">Support the Project</p>
+      <h2>Help more people walk through the site</h2>
+      <p>Gifts to the Clara Barton Fund support the virtual tour, education programs that use it, and the preservation of the Clara Barton National Historic Site.</p>
+      <div class="actions">
+        <a class="btn" href="/get-involved">Donate</a>
+        <a class="btn-ghost" href="/historic-site">About the Historic Site</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <img class="flogo" src="/photos/cbf-logo-cropped.png" alt="Clara Barton Fund" />
+          <p>Preserving the legacy of Clara Barton: teacher, nurse, humanitarian, and founder of the American Red Cross.</p>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About CBF</a></li>
+            <li><a href="/clara-barton">Clara Barton</a></li>
+            <li><a href="/historic-site">The Historic Site</a></li>
+            <li><a href="/get-involved">Get Involved</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Clara Barton National Historic Site<br />5801 Oxford Rd<br />Glen Echo, MD 20812</p>
+          <p><a href="mailto:info@clarabartonfund.org">info@clarabartonfund.org</a></p>
+        </div>
+        <div>
+          <h4>Our Partner</h4>
+          <p>The Clara Barton Fund is a 501(c)(3) charitable organization and an official philanthropic partner of the National Park Service.</p>
+          <a class="nps" href="https://www.nps.gov/clba/" target="_blank" rel="noopener">Visit NPS Site &rarr;</a>
+        </div>
+      </div>
+      <div class="legal">
+        <span>&copy; <span id="yr">2026</span> Clara Barton Fund. All rights reserved. 501(c)(3) nonprofit organization.</span>
+        <span>In partnership with the National Park Service</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    (function () {
+      var form = document.getElementById('notify');
+      var msg = document.getElementById('msg');
+      var btn = form.querySelector('button');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('email').value.trim();
+        msg.className = 'form-msg';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          msg.className = 'form-msg err';
+          msg.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        btn.disabled = true; btn.textContent = 'Sending…';
+        fetch('/.netlify/functions/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        }).then(function (r) {
+          if (!r.ok) throw new Error('failed');
+          msg.className = 'form-msg ok';
+          msg.textContent = "You're on the list. We'll email you when the tour opens.";
+          form.reset();
+        }).catch(function () {
+          msg.className = 'form-msg err';
+          msg.textContent = 'Something went wrong. Please try again, or email info@clarabartonfund.org.';
+        }).finally(function () {
+          btn.disabled = false; btn.textContent = 'Notify Me';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
