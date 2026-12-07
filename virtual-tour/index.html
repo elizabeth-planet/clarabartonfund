@@ -97,6 +97,15 @@
     .btn-ghost { display: inline-block; padding: 0.75rem 1.6rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red); border-radius: 2px; text-decoration: none; }
     .btn-ghost:hover { background: rgba(123,26,31,0.06); }
 
+    /* Funders */
+    .funders { background: var(--sand); padding: 4.5rem 0 5rem; border-top: 1px solid rgba(123,26,31,0.08); }
+    .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem 3.5rem; margin: 2.5rem auto 2.25rem; }
+    .logos a { display: block; }
+    .logos img { height: 88px; width: auto; max-width: 240px; object-fit: contain; }
+    .logos img.wide { height: 56px; }
+    .credit { max-width: 780px; margin: 0 auto; font-size: 0.88rem; line-height: 1.65; color: var(--muted); text-align: center; }
+    @media (max-width: 600px) { .logos { gap: 2rem 2.5rem; } .logos img { height: 68px; } .logos img.wide { height: 42px; } }
+
     /* Footer */
     footer { background: var(--footer); color: var(--cream); border-top: 1px solid rgba(253,252,250,0.08); padding: 4rem 0 2rem; }
     footer .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
@@ -186,6 +195,19 @@
         <a class="btn" href="/get-involved">Donate</a>
         <a class="btn-ghost" href="/historic-site">About the Historic Site</a>
       </div>
+    </div>
+  </section>
+
+  <section class="funders">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Funded By</p>
+      <div class="logos">
+        <a href="https://mht.maryland.gov/planning-protection/maryland-heritage-areas-program/heritage-areas" target="_blank" rel="noopener"><img src="/photos/virtual-tour/mhaa.png" alt="Maryland Heritage Areas Authority" /></a>
+        <a href="https://preservationmaryland.org/our-work/mdheritagefund/" target="_blank" rel="noopener"><img class="wide" src="/photos/virtual-tour/heritage-fund.png" alt="Preservation Maryland Heritage Fund" /></a>
+        <a href="https://mht.maryland.gov/" target="_blank" rel="noopener"><img src="/photos/virtual-tour/mht.png" alt="Maryland Historical Trust" /></a>
+        <a href="https://mdtwofifty.maryland.gov/" target="_blank" rel="noopener"><img src="/photos/virtual-tour/md250.png" alt="Maryland 250 Commission" /></a>
+      </div>
+      <p class="credit">This project has been financed in part with State funds from the Maryland Heritage Areas Authority but does not necessarily reflect its views or policies. Additional funding for this project was provided in part by a grant from the Heritage Fund, a program of Preservation Maryland and the Maryland Historical Trust. This project has additionally been financed in part with funds from the Maryland 250 Commission, an instrumentality of the State of Maryland. Project contents or opinions do not necessarily reflect the views or policies of the State or Maryland 250 Commission.</p>
     </div>
   </section>
 
