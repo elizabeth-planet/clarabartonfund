@@ -128,7 +128,6 @@
         msg.className = 'cbf-tp-msg ok';
         msg.textContent = 'You’re on the list. We’ll email you when the tour opens.';
         form.style.display = 'none';
-        setTimeout(function () { close(false); }, 3500);
       }).catch(function () {
         msg.className = 'cbf-tp-msg err';
         msg.textContent = 'Something went wrong. Please try again, or email info@clarabartonfund.org.';
