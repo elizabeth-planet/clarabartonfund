@@ -1,8 +1,8 @@
 /*
  * Virtual tour sign-up popup.
  * Shows a few seconds after a visitor lands on any page of the site.
- * - Signed up: never shown again on this browser.
- * - Closed: not shown again for the rest of that visit.
+ * - Shown once per visit, including to returning visitors and past sign-ups.
+ * - Closed or signed up: not shown again for the rest of that visit.
  * - Never shown on the virtual tour page (it has its own form) or the
  *   Get Involved / donate page (so it doesn't interrupt a gift).
  * Emails go to Mailchimp through /.netlify/functions/subscribe,
@@ -10,7 +10,6 @@
  */
 (function () {
   var DELAY_MS = 4000;
-  var SIGNED_UP_KEY = 'cbfTourSignedUp';
   var DISMISSED_KEY = 'cbfTourPopupDismissed';
   var SKIP_PATHS = [/^\/virtual-tour/, /^\/get-involved/];
 
@@ -18,7 +17,6 @@
   function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }
 
   function shouldShow() {
-    if (get('localStorage', SIGNED_UP_KEY)) return false;
     if (get('sessionStorage', DISMISSED_KEY)) return false;
     var path = window.location.pathname;
     for (var i = 0; i < SKIP_PATHS.length; i++) if (SKIP_PATHS[i].test(path)) return false;
@@ -124,7 +122,7 @@
         body: JSON.stringify({ email: email })
       }).then(function (r) {
         if (!r.ok) throw new Error('failed');
-        set('localStorage', SIGNED_UP_KEY, '1');
+        set('sessionStorage', DISMISSED_KEY, '1');
         msg.className = 'cbf-tp-msg ok';
         msg.textContent = 'You’re on the list. We’ll email you when the tour opens.';
         form.style.display = 'none';
